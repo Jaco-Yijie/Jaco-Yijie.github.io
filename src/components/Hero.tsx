@@ -1,73 +1,47 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useLangHref } from '../i18n'
+import { useLang, useLangHref } from '../i18n'
 import { useContent } from '../hooks'
 import { links } from '../data/links'
-import { Button } from './ui'
+import { usePrefersReducedMotion } from './motion'
+import { KineticArt } from './KineticArt'
+import './exhibition.css'
+
+const scenes = [
+  { slug: 'arcana', zh: '折光', en: 'Refraction' },
+  { slug: 'stock-news', zh: '声场', en: 'Signal field' },
+  { slug: 'seller-profit', zh: '等值面', en: 'Isosurface' },
+] as const
 
 export function Hero() {
   const { portfolio: c } = useContent()
-  const [preview, setPreview] = useState<'arcana' | 'stock-news'>('arcana')
-  const withLang = useLangHref()
+  const zh = useLang().lang === 'zh'
+  const href = useLangHref()
+  const reduced = usePrefersReducedMotion()
+  const [paused, setPaused] = useState(false)
+  const [scene, setScene] = useState(0)
+  const current = scenes[scene]
   return (
-    <section id="hero" className="cinematic-hero" aria-labelledby="hero-heading">
-      <div className="hero-atmosphere" aria-hidden="true">
-        <div className="ambient-mesh" />
-        <div className="light-orbit" />
-        <div className="light-horizon" />
-        <div className="atmosphere-grain" />
-      </div>
-      <div className="shell studio-hero-grid">
-      <div className="hero-inner">
-        <p className="hero-identity">
-          <span aria-hidden="true" />
-          {c.identity}
-        </p>
-        <h1 id="hero-heading" className="hero-title">
-          {c.heroLines.map((line, i) => (
-            <span key={line} style={{ animationDelay: `${i * 120}ms` }}>
-              {line}
-            </span>
-          ))}
-        </h1>
-        <p className="hero-focus">
-          {c.focus.split(' · ').map((part, i, all) => (
-            <span key={part}>{i < all.length - 1 ? `${part} · ` : part}</span>
-          ))}
-        </p>
-        <p className="hero-support">{c.heroSummary}</p>
-        <dl className="hero-evidence">
-          {c.evidence.map((item) => (
-            <div key={item.label}>
-              <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="hero-actions">
-          <Button href="#work" variant="primary" size="lg">
-            {c.viewWork}
-          </Button>
-          <Button href={links.resume} variant="tertiary" external>
-            {c.downloadResume}
-          </Button>
+    <section id="hero" className="exhibition" data-scene={scene} aria-labelledby="hero-heading">
+      <div className="exhibition-halo" aria-hidden="true" />
+      <div className="shell exhibit-grid">
+        <header className="exhibit-intro">
+          <p className="exhibit-byline">{c.identity}</p>
+          <h1 id="hero-heading">{zh ? <>让想法<br /><em>有形。</em></> : <>Ideas<br /><em>in motion.</em></>}</h1>
+          <p className="exhibit-summary">{c.heroSummary}</p>
+          <div className="exhibit-actions"><a href="#work">{c.viewWork} <span aria-hidden="true">↓</span></a><a href={links.resume || undefined} target="_blank" rel="noreferrer">{c.downloadResume}</a></div>
+        </header>
+        <div className="exhibit-stage">
+          <KineticArt scene={scene} moving={!paused && !reduced} />
+          <div className="art-caption">
+            <div aria-live="polite"><p>{zh ? current.zh : current.en}</p><Link to={href('/work/' + current.slug)}>{c.projects[current.slug].title} ↗</Link></div>
+            {!reduced && <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? (zh ? '继续动态' : 'Play motion') : (zh ? '暂停动态' : 'Pause motion')}</button>}
+          </div>
+          <div className="scene-picker" role="group" aria-label={zh ? '选择艺术场景' : 'Choose a scene'}>
+            {scenes.map((item, i) => <button key={item.slug} aria-pressed={i === scene} onClick={() => setScene(i)}><i aria-hidden="true" />{zh ? item.zh : item.en}</button>)}
+          </div>
         </div>
-        <ul className="hero-meta">
-          {c.heroMeta.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-      <aside className="hero-preview" aria-label={c.workEyebrow}>
-        <div className="preview-toolbar"><span>BUILD · TEST · REFINE</span><span aria-hidden="true">✳</span></div>
-        <Link className="preview-image" to={withLang(`/work/${preview}`)} aria-label={`${c.caseStudy}: ${c.projects[preview].title}`}>
-          <img key={preview} src={preview === 'arcana' ? '/images/projects/arcana-decks.webp' : '/images/projects/stock-news.webp'} alt={c.projects[preview].imageAlt} width="1280" height="850" />
-        </Link>
-        <div className="preview-caption"><span>{c.workEyebrow}</span><strong>{c.projects[preview].title}</strong></div>
-        <div className="preview-switch" role="group" aria-label={c.viewProject}>
-          {(['arcana', 'stock-news'] as const).map(slug => <button key={slug} type="button" aria-pressed={preview === slug} onClick={() => setPreview(slug)}>{c.projects[slug].title}</button>)}
-        </div>
-      </aside>
+        <dl className="exhibit-evidence">{c.evidence.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
       </div>
     </section>
   )
