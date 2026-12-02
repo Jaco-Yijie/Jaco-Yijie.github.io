@@ -1,3 +1,4 @@
+import { engineeringNotes } from '../data/engineeringNotes'
 import { portfolioZh } from './portfolio'
 import { projectOverrides } from '../data/projectUpdates'
 import type { Bundle } from './types'
@@ -459,6 +460,7 @@ export const zh: Bundle = {
     heroLead:
       '学到了什么、在哪里失败、最后落到了哪个项目里。有些已经用在上线的产品中，有些明确标注为学习记录。',
     categories: {
+      'AI Engineering': 'AI 工程 · 学习中',
       'Prompt Engineering': 'Prompt Engineering',
       'Context Engineering': 'Context Engineering',
       RAG: 'RAG',
@@ -468,6 +470,7 @@ export const zh: Bundle = {
       'AI Product': 'AI 产品系统',
     },
     path: [
+      'AI Engineering',
       'Prompt Engineering',
       'Context Engineering',
       'RAG',
@@ -485,6 +488,7 @@ export const zh: Bundle = {
       learningNote: '学习记录 —— 尚未用于已上线项目',
     },
     notes: [
+      ...engineeringNotes.zh,
       /* ── Prompt Engineering ─────────────────────────── */
       {
         slug: 'prompt-is-a-soft-constraint',

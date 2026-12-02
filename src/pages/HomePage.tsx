@@ -1,3 +1,5 @@
+import { Experience } from '../components/Experience'
+import { PracticeStudio } from '../components/PracticeStudio'
 import { Hero } from '../components/Hero'
 import { SelectedWork } from '../components/SelectedWork'
 import { FeaturedExperiment } from '../components/FeaturedExperiment'
@@ -7,8 +9,10 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <FeaturedExperiment />
       <SelectedWork />
+      <Experience />
+      <PracticeStudio />
+      <FeaturedExperiment />
       <Closing />
     </>
   )

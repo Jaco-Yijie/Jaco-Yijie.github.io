@@ -1,3 +1,4 @@
+import { engineeringNotes } from '../data/engineeringNotes'
 import { portfolioEn } from './portfolio'
 import { projectOverrides } from '../data/projectUpdates'
 import type { Bundle } from './types'
@@ -466,6 +467,7 @@ export const en: Bundle = {
     heroLead:
       'What I learned, where it failed, and where it ended up in a project. Some of these are applied in shipped work; others are marked as study notes.',
     categories: {
+      'AI Engineering': 'AI Engineering · Learning',
       'Prompt Engineering': 'Prompt Engineering',
       'Context Engineering': 'Context Engineering',
       RAG: 'RAG',
@@ -475,6 +477,7 @@ export const en: Bundle = {
       'AI Product': 'AI Product Systems',
     },
     path: [
+      'AI Engineering',
       'Prompt Engineering',
       'Context Engineering',
       'RAG',
@@ -492,6 +495,7 @@ export const en: Bundle = {
       learningNote: 'Study note — not yet used in a shipped project',
     },
     notes: [
+      ...engineeringNotes.en,
       /* ── Prompt Engineering ─────────────────────────── */
       {
         slug: 'prompt-is-a-soft-constraint',

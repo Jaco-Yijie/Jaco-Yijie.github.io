@@ -16,6 +16,7 @@ export function Closing() {
         <div className="closing-about">
           <Eyebrow>{p.aboutEyebrow}</Eyebrow>
           <h2 id="about-heading" className="closing-title">{p.aboutTitle}</h2>
+          <p className="studio-about-body">{p.aboutBody}</p>
           <dl className="about-facts">
             {p.aboutFacts.map((fact) => (
               <div key={fact.label}>

@@ -1,3 +1,4 @@
+import { currentProgress } from '../data/currentProgress'
 import { useEffect } from 'react'
 import { Link, Navigate, useParams, useLocation } from 'react-router-dom'
 import type { Block } from '../data/caseStudies'
@@ -266,6 +267,7 @@ export function CaseStudyPage() {
       )}
 
       {/* 30 秒看懂 + 目录 */}
+      {currentProgress[lang][slug] && <section className="case-current-progress shell" aria-labelledby="current-progress-heading"><p>{lang === 'zh' ? '最新进展 · 2026.12' : 'Latest progress · Dec 2026'}</p><h2 id="current-progress-heading">{currentProgress[lang][slug].title}</h2><strong>{currentProgress[lang][slug].status}</strong><ul>{currentProgress[lang][slug].points.map(point => <li key={point}>{point}</li>)}</ul><p>{lang === 'zh' ? '以下保留原阶段案例，历史指标不代表当前线上表现。' : 'The original case study follows. Historical metrics do not describe current live performance.'}</p></section>}
       <section aria-labelledby="case-summary-heading" className="border-b border-line">
         <div className="shell py-10 lg:py-12">
           {summary && (

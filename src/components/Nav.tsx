@@ -18,9 +18,10 @@ export function Nav() {
   const n = c.portfolio.navItems
   const items = [
     { label: n.work, href: '/#work', hash: true },
-    { label: n.practice, href: '/ai-evals', hash: false },
+    { label: n.practice, href: '/#practice-studio', hash: true },
+    { label: c.nav.learning, href: '/learning', hash: false },
+    { label: c.portfolio.experienceNav, href: '/#experience', hash: true },
     { label: n.about, href: '/#about', hash: true },
-    { label: n.xhs, href: '/#xiaohongshu', hash: true },
   ]
 
   const [scrolled, setScrolled] = useState(false)
