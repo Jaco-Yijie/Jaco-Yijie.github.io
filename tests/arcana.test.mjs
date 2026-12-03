@@ -80,3 +80,15 @@ test('homepage learning topics resolve to complete notes in both languages', () 
     }
   }
 })
+
+test('both product homepage previews ship local WebP files and bilingual homepage descriptions', () => {
+  const { screenshots } = load('src/data/homepageScreenshots.ts')
+  const { portfolioZh, portfolioEn } = load('src/content/portfolio.ts')
+  for (const slug of ['arcana', 'stock-news']) {
+    const image = readFileSync(resolve('public', screenshots[slug].slice(1)))
+    assert.equal(image.toString('ascii', 0, 4), 'RIFF')
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP')
+    assert.match(portfolioZh.projects[slug].imageAlt, /首页/)
+    assert.match(portfolioEn.projects[slug].imageAlt, /homepage/)
+  }
+})

@@ -8,14 +8,9 @@ import { projects } from '../data/projects'
 import { isLive } from '../data/links'
 import { Reveal } from './motion'
 import { Eyebrow } from './ui'
+import { ProjectPreview } from './ProjectPreview'
 
 const selected = ['arcana', 'stock-news', 'seller-profit'] as const
-
-/** 只用真实产品截图；没有截图的项目展示明确标注的案例结果，而不是伪造界面 */
-const screenshots: Partial<Record<(typeof selected)[number], string>> = {
-  arcana: '/images/projects/arcana-decks.webp',
-  'stock-news': '/images/projects/stock-news.webp',
-}
 
 function PddEvidence() {
   const { portfolio: c } = useContent()
@@ -61,7 +56,6 @@ export function SelectedWork() {
         <ul className="work-grid">
           {selected.filter(slug => filter === 'all' || slug === filter).map((slug, index) => {
             const copy = c.projects[slug]
-            const shot = screenshots[slug]
             const demo = projects
               .find((p) => p.slug === slug)
               ?.ctas.find((cta) => (cta.kind === 'liveDemo' || cta.kind === 'tryDemo') && isLive(cta.href))
@@ -69,18 +63,7 @@ export function SelectedWork() {
               <Reveal as="li" key={slug} delay={index * 60} className={`work-card work-${slug}`}>
                 <article>
                   <div className="project-visual">
-                    {shot ? (
-                      <img
-                        src={shot}
-                        alt={copy.imageAlt}
-                        width="1280"
-                        height="850"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <PddEvidence />
-                    )}
+                    {slug === 'seller-profit' ? <PddEvidence /> : <ProjectPreview slug={slug} />}
                   </div>
                   <div className="project-copy">
                     <h3>{copy.title}</h3>

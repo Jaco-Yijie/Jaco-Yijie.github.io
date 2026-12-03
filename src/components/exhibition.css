@@ -57,3 +57,46 @@ html[lang="zh-CN"] .exhibit-intro h1 em { font-family: "Songti SC","STSong",seri
   .scene-picker { margin-bottom: 0; gap: 14px; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion:reduce) { .scene-picker button::after,.exhibit-intro h1 em { transition:none; } }
+
+/* The cover is composed like a two-colour print with a tipped-in art plate. */
+.press-cover { --paper: #fff1cc; --ink: #241c30; --print: #fd663d; --plate: #382492; background: var(--paper); color: var(--ink); }
+.press-cover[data-connect=true] { --print: #b5d951; --plate: #094c4d; }
+.press-cover .exhibit-grid { grid-template-columns: minmax(0,1fr) minmax(0,.99fr); gap: 38px 7%; padding-block: clamp(110px,11vh,145px) 32px; }
+.press-cover .exhibit-byline { color: var(--ink); font-weight: 650; }
+.press-cover .exhibit-intro h1 { font-size: clamp(58px,6vw,100px); font-weight: 750; line-height: 1.04; margin: 20px 0 26px; }
+.press-cover .exhibit-intro h1 em { font-style: normal; color: var(--plate); font-weight: 700; }
+.role-picker { display: inline-flex; border: 1px solid var(--ink); border-radius: 100px; padding: 3px; }
+.role-picker button { padding: 9px 17px; font-size: 14px; border-radius: 100px; cursor: pointer; }
+.role-picker button[aria-pressed=true] { color: var(--paper); background: var(--ink); }
+.role-proof { margin-top: 15px; max-width: 39ch; font-size: 16px; line-height: 1.8; }
+.role-proof a { font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: .23em; }
+.press-cover .exhibit-actions { margin-top: 24px; }
+.press-cover .exhibit-actions a:first-child { color: var(--ink); background: var(--print); border: 1px solid var(--ink); box-shadow: 3px 3px var(--ink); }
+.print-sleeve { position: relative; isolation: isolate; overflow: hidden; color: #fff6df; background: var(--plate); border: 2px solid var(--ink); transform: rotate(2deg); box-shadow: 8px 8px var(--print),10px 10px var(--ink); }
+.print-sleeve::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 19% 94%,#fa704d 0,transparent 56%),repeating-linear-gradient(-45deg,transparent 0 5px,#ffead111 5px 6px); }
+.print-sleeve::after { content: ''; position: absolute; z-index: -1; width: 79%; aspect-ratio: 1; border-radius: 50%; top: 14%; left: 11%; background: #21192f; box-shadow: 0 0 0 1px #ffd5a9,0 0 0 12px #ffdaaf24,0 0 0 13px #ffdaaf99; }
+.print-word { position: absolute; inset: 0 0 auto; z-index: -1; text-align: center; font: 850 clamp(52px,7.4vw,136px)/.91 var(--font-display); letter-spacing: -.07em; color: #fff2ce; }
+.press-cover .kinetic-art { height: clamp(285px,28vw,470px); margin-block: 24px 0; }
+.press-cover .art-caption { position: relative; padding: 10px 18px 16px; background: linear-gradient(transparent,#201632c2); }
+.press-cover .art-caption p { color: #fff4d4; font-size: 22px; }
+.press-cover .art-caption button { color: #fff4df; background: #241c30; }
+.press-cover .scene-picker { margin: 27px 0 0; border-color: #241c3066; }
+.press-cover .scene-picker button { color: var(--ink); }
+.press-cover .scene-picker i { border: 1px solid var(--ink); }
+.press-cover .scene-picker button::after { background: var(--ink); }
+.press-cover .exhibit-evidence { border-color: #241c3066; padding-top: 15px; }
+.press-cover .exhibit-evidence dt { color: #514352; }
+@media (prefers-reduced-motion:no-preference) {
+  .role-proof p,.print-word { animation: exhibit-enter .4s ease-out both; }
+  .print-sleeve { transition: transform .55s,background .55s; }
+  .exhibit-stage:hover .print-sleeve { transform: rotate(0); }
+}
+@media(max-width:767px) {
+  .press-cover .exhibit-grid { grid-template-columns: 1fr; gap: 28px; padding-block: 92px 24px; }
+  .press-cover .exhibit-intro h1 { font-size: clamp(44px,10vw,72px); }
+  html[lang="zh-CN"] .press-cover h1 br { display: initial; }
+  .press-cover .exhibit-stage { margin-inline: 7px; }
+  .print-word { font-size: clamp(56px,16vw,102px); }
+  .press-cover .kinetic-art { height: clamp(225px,56vw,325px); }
+  .press-cover .scene-picker { margin-top: 20px; }
+}

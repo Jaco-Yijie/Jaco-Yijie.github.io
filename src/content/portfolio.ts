@@ -116,21 +116,21 @@ export const portfolioZh: PortfolioCopy = {
   projects: {
     arcana: {
       title: 'Arcana AI 塔罗',
-      summary: '把抽牌交互、视觉牌组与 AI 解读，做成一次连贯的体验。',
+      summary: '怎样让人相信眼前这次抽牌？用户亲手翻牌，引擎记下结果，AI 根据这一次的牌面解读。',
       tags: ['AI 产品', '交互设计', '视觉系统'],
-      imageAlt: 'Arcana 的选择牌组界面：月光与古典两套牌组',
+      imageAlt: 'Arcana 首页，月光世界的三张塔罗牌、解读入口与牌组切换',
       result: { value: '0 → 1', label: '从概念到真实可运行的 AI Web 产品' },
     },
     'stock-news': {
       title: 'A 股新闻监控',
-      summary: '从规则筛选走向 Agent 决策，用基线对照、Bad Case 和人工反馈持续迭代。',
+      summary: '面对同一批市场新闻，哪条值得留下？我把规则和 Agent 的判断并排比较，再用读者的「该留／不该留」反馈复查分歧。',
       tags: ['自动化', 'Prompt', 'Regression'],
-      imageAlt: 'A 股新闻监控界面：板块筛选、今日新闻与利好利空判断',
+      imageAlt: 'A 股板块新闻首页，市场概览中的导读、市场情绪与新闻列表',
       result: { value: 'Agent + Eval', label: '基线对照 · Bad Case · 人工反馈' },
     },
     'seller-profit': {
       title: '拼多多利润试算',
-      summary: '用确定性代码负责计算，让 AI 帮助新手卖家理解利润。',
+      summary: '新手卖家要先算清一单赚多少。访谈让我放下选品助手，改做利润试算，用 Python 算账、AI 解释成本。',
       tags: ['用户研究', 'Eval', 'Python'],
       imageAlt: '',
       result: { value: '40% → 100%', label: '同一 Eval Set 数值一致性' },
@@ -215,21 +215,21 @@ export const portfolioEn: PortfolioCopy = {
     arcana: {
       title: 'Arcana AI Tarot',
       summary:
-        'Card interactions, visual decks and AI readings, brought together in one experience.',
+        'What makes a draw feel trustworthy? The player turns the cards, the engine records them, and the AI reads that exact hand.',
       tags: ['AI Product', 'Interaction', 'Visual System'],
-      imageAlt: 'Arcana’s deck selection screen showing the Moonlight and Classic decks',
+      imageAlt: 'Arcana homepage with three Moonlight cards, the reading entry and world selector',
       result: { value: '0 → 1', label: 'From concept to a working AI web product' },
     },
     'stock-news': {
       title: 'A-Share News Monitor',
-      summary: 'From rule-based filtering to agent decisions, baseline comparison and reviewed human feedback.',
+      summary: 'Which market stories deserve a place in the briefing? I compare the rules and the agent on the same stories, then review disagreements against reader feedback.',
       tags: ['Automation', 'Prompt', 'Regression'],
-      imageAlt: 'A-Share News Monitor: sector filters, daily news and bullish / bearish judgements',
+      imageAlt: 'A-share news homepage with the market briefing, sentiment and news feed',
       result: { value: 'Agent + Eval', label: 'Baseline · Bad cases · Human feedback' },
     },
     'seller-profit': {
       title: 'PDD Profit Calculator',
-      summary: 'Code handles the calculation. AI helps first-time sellers understand their profit.',
+      summary: 'Interviews with new sellers shifted the product from sourcing to profit per order. Python calculates the margin and AI explains the costs.',
       tags: ['User Research', 'Eval', 'Python'],
       imageAlt: '',
       result: { value: '40% → 100%', label: 'Numeric consistency on the same eval set' },
