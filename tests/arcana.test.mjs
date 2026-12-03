@@ -66,3 +66,29 @@ test('other project case studies and cards remain byte-for-byte unchanged', () =
     }
   }
 })
+
+
+test('homepage learning topics resolve to complete notes in both languages', () => {
+  const { practiceTopics } = load('src/data/practiceTopics.ts')
+  const { zh } = load('src/content/zh.ts')
+  const { en } = load('src/content/en.ts')
+  for (const bundle of [zh, en]) {
+    for (const topic of practiceTopics) {
+      const matches = bundle.learning.notes.filter(note => note.slug === topic.slug)
+      assert.equal(matches.length, 1, `${topic.key}: missing or duplicate learning destination`)
+      assert.ok(matches[0].title && matches[0].summary && matches[0].keyIdea && matches[0].source)
+    }
+  }
+})
+
+test('both product homepage previews ship local WebP files and bilingual homepage descriptions', () => {
+  const { screenshots } = load('src/data/homepageScreenshots.ts')
+  const { portfolioZh, portfolioEn } = load('src/content/portfolio.ts')
+  for (const slug of ['arcana', 'stock-news']) {
+    const image = readFileSync(resolve('public', screenshots[slug].slice(1)))
+    assert.equal(image.toString('ascii', 0, 4), 'RIFF')
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP')
+    assert.match(portfolioZh.projects[slug].imageAlt, /首页/)
+    assert.match(portfolioEn.projects[slug].imageAlt, /homepage/)
+  }
+})
