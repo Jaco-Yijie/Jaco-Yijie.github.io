@@ -148,9 +148,14 @@
   .press-cover .print-word { font-size: 48px; }
   .press-cover .scene-picker { margin-top: 12px; }
   .selected-work .compact-section { padding-block: 24px; }
-  .selected-work .work-grid { gap: 0; }
-  .mobile-project, .mobile-section { border-top: 1px solid var(--color-line-strong); }
-  .mobile-project summary, .mobile-section > summary { cursor: pointer; padding-block: 15px; font-weight: 600; }
-  .mobile-project details > p { margin-bottom: 12px; }
-  .mobile-project details > a { display: inline-block; padding: 13px 15px 13px 0; color: var(--color-accent); }
+  .selected-work .work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .mobile-project a { display: block; overflow: hidden; height: 100%; border: 1px solid var(--color-line-strong); border-radius: 10px; background: var(--panel-bg); }
+  .mobile-project img,.metric-thumb { width: 100%; aspect-ratio: 3/2; height: auto; display: block; }
+  .metric-thumb { display: grid; place-items: center; color: #46271c; background: #f0ac87; font: 650 clamp(18px,5vw,34px) var(--font-display); }
+  .mobile-project h3 { margin: 10px 10px 3px; font-size: 15px; font-weight: 650; }
+  .mobile-project h3 span { color: var(--color-accent); }
+  .mobile-project p { margin: 0 10px 12px; font-size: 12px; color: var(--color-ink-2); }
+  .studio-experience .compact-section,.practice-studio .compact-section { padding-block: 24px; }
+  .practice-topics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .practice-topics button { padding: 8px; font-size: 14px; }
 }
