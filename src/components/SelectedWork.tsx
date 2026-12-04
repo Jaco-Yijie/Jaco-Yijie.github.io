@@ -34,7 +34,7 @@ function PddEvidence() {
   )
 }
 
-export function SelectedWork() {
+export function SelectedWork({ compact = false }: { compact?: boolean }) {
   const { portfolio: c } = useContent()
   const withLang = useLangHref()
   const { lang } = useLang()
@@ -59,6 +59,13 @@ export function SelectedWork() {
             const demo = projects
               .find((p) => p.slug === slug)
               ?.ctas.find((cta) => (cta.kind === 'liveDemo' || cta.kind === 'tryDemo') && isLive(cta.href))
+            if (compact) return <li key={slug} className="mobile-project"><details>
+              <summary>{copy.title}</summary>
+              <p>{copy.summary}</p>
+              {slug === 'seller-profit' ? <PddEvidence /> : <ProjectPreview slug={slug} />}
+              <Link to={withLang('/work/' + slug)}>{c.caseStudy} ↗</Link>
+              {demo && isLive(demo.href) && <a href={demo.href} target="_blank" rel="noreferrer">{c.demo} ↗</a>}
+            </details></li>
             return (
               <Reveal as="li" key={slug} delay={index * 60} className={`work-card work-${slug}`}>
                 <article>

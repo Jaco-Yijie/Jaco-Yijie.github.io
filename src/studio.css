@@ -140,3 +140,17 @@
   .selected-work .work-stock-news .project-visual { order: 0; }
   .selected-work .work-card .project-visual { padding: 19px; }
 }
+
+@media(max-width:767px) {
+  .press-cover .exhibit-grid { padding-block: 80px 14px; gap: 12px; }
+  .press-cover .exhibit-evidence, .selected-work .work-filters, .selected-work .filter-result { display:none; }
+  .press-cover .kinetic-art { height: 116px; margin-top: 10px; }
+  .press-cover .print-word { font-size: 48px; }
+  .press-cover .scene-picker { margin-top: 12px; }
+  .selected-work .compact-section { padding-block: 24px; }
+  .selected-work .work-grid { gap: 0; }
+  .mobile-project, .mobile-section { border-top: 1px solid var(--color-line-strong); }
+  .mobile-project summary, .mobile-section > summary { cursor: pointer; padding-block: 15px; font-weight: 600; }
+  .mobile-project details > p { margin-bottom: 12px; }
+  .mobile-project details > a { display: inline-block; padding: 13px 15px 13px 0; color: var(--color-accent); }
+}
