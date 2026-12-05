@@ -159,3 +159,22 @@
   .practice-topics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .practice-topics button { padding: 8px; font-size: 14px; }
 }
+
+@media (min-width: 1000px) {
+  .selected-work .work-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+  .selected-work .work-card article { display: flex; flex-direction: column; }
+  .selected-work .work-card .project-visual { order: 0; padding: 16px; }
+  .selected-work .project-copy { padding: 20px; justify-content: flex-start; }
+  .selected-work .project-copy h3 { font-size: clamp(21px,1.7vw,30px); }
+  .selected-work .pdd-evidence { min-height: 0; padding: 18px; }
+  .selected-work .pdd-evidence-row strong { font-size: clamp(24px,2.3vw,40px); }
+  .selected-work .project-visual { aspect-ratio: 1.4; }
+  .selected-work .project-tags { margin-block: 8px; }
+  .selected-work .compact-section,.studio-experience .compact-section,.practice-studio .compact-section { padding-block: 36px; }
+  .experience-stories summary { padding-block: 12px; }
+  .practice-topics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .practice-topics button { padding: 12px; font-size: 16px; }
+  .practice-layout { grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); }
+  .press-cover .exhibit-grid { padding-block: 92px 18px; row-gap: 18px; }
+  .press-cover .kinetic-art { height: clamp(215px,20vw,325px); }
+}
