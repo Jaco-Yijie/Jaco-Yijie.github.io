@@ -5,19 +5,19 @@ export function Experience() {
   const { lang } = useLang()
   const zh = lang === 'zh'
   const items = zh ? [
-    ['产品探索', '体验 Agent 桌面产品，参与需求分析、交互方案与功能可行性讨论。'],
-    ['桌宠功能研发', '参与桌宠前端、交互、测试与多轮问题修复，在带教指导下推进功能迭代和交付。'],
-    ['会议纪要与接口协作', '负责初版前端界面和交互功能开发，参与接口对接与 Bug 修复；后续方案由带教完善。'],
-    ['工程复盘', '从接口处理和测试覆盖的不足出发，持续学习规范驱动开发、代码审查、根因分析与回归验证。'],
+    ['需求分析与原型', '体验 AI Agent 桌面产品后，我独立提出两项功能提案，并为提案完成需求分析、Figma 交互原型和技术可行性调研。'],
+    ['AI 桌宠', '从零开发桌宠，用 Electron 独立子进程把会话状态与 8 类动画联动起来。在带教指导下迭代架构，解决窗口焦点冲突和界面卡顿，完成双平台适配。'],
+    ['会议纪要', '负责初版前端界面和交互开发。接口联调时，参与修复流式音频传输、断线续传、异常中断和前端状态不一致的问题，后续方案由带教完善。'],
+    ['测试与发布', '从需求分析参与到版本发布，累计完成 40 多次 Git 提交。迭代中使用 AI 辅助编程、代码审查、单元测试和回归验证，重点检查接口异常后的状态。'],
   ] : [
-    ['Product exploration', 'Explored an agent desktop product and contributed to requirements, interaction proposals and feasibility discussions.'],
-    ['Desktop pet development', 'Worked on the pet’s frontend, interactions, testing and iterative fixes, with mentor guidance through delivery.'],
-    ['Meeting notes and integration', 'Built the initial frontend and interactions; contributed to API integration and bug fixes. My mentor refined the subsequent implementation.'],
-    ['Engineering reflection', 'Used gaps in integration and test coverage to guide ongoing study of specifications, code review, root cause analysis and regression testing.'],
+    ['Requirements and prototyping', 'After exploring the desktop agent, I proposed two features and developed the requirements, Figma interaction prototypes and technical feasibility studies for both.'],
+    ['AI desktop pet', 'I built the pet from scratch using a separate Electron process to connect conversation states to eight animation types. With mentor guidance, I revised the architecture to resolve window focus conflicts and UI lag and adapted the pet for two platforms.'],
+    ['Meeting notes', 'I built the initial frontend and interactions. During integration I helped fix audio streaming, resumption after disconnects, interrupted sessions and inconsistent UI state. My mentor refined the subsequent implementation.'],
+    ['Testing and release', 'I contributed more than 40 Git commits across the work from requirements to release, using AI-assisted coding, code review, unit tests and regression checks, with particular attention to UI state after interface errors.'],
   ]
   return <section id="experience" className="studio-experience" aria-labelledby="experience-heading"><div className="shell compact-section">
-    <header className="section-heading"><Eyebrow>{zh ? '企业实践' : 'Industry experience'}</Eyebrow><h2 id="experience-heading" className="editorial-title">{zh ? '在真实产品里，学习对交付负责。' : 'Learning to own delivery in a real product.'}</h2></header>
+    <header className="section-heading"><Eyebrow>{zh ? '企业实践' : 'Industry experience'}</Eyebrow><h2 id="experience-heading" className="editorial-title">{zh ? 'Agent 桌面产品研发实习' : 'Desktop AI agent development internship'}</h2></header>
     <div className="experience-layout"><div className="experience-role"><p>{zh ? '2026.10 — 至今' : 'Oct 2026 — Present'}</p><h3>{zh ? '腾易科技' : 'Tengyi Technology'}</h3><p>{zh ? 'Agent 研发实习生' : 'Agent Development Intern'}</p><span>AI Coding · Electron · Frontend</span></div>
-    <div className="experience-stories">{items.map(([title, body], index) => <details key={title} open={index === 0}><summary>{title}</summary><p>{body}</p></details>)}</div></div>
+    <div className="internship-contributions">{items.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div></div>
   </div></section>
 }

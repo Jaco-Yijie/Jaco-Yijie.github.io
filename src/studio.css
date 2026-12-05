@@ -178,3 +178,11 @@
   .press-cover .exhibit-grid { padding-block: 92px 18px; row-gap: 18px; }
   .press-cover .kinetic-art { height: clamp(215px,20vw,325px); }
 }
+
+.internship-contributions { display: grid; gap: 16px 24px; }
+.internship-contributions article { border-top: 1px solid var(--color-line-strong); padding-top: 10px; }
+.internship-contributions h3 { font-weight: 650; margin-bottom: 6px; }
+.internship-contributions p { color: var(--color-ink-2); line-height: 1.65; }
+@media (min-width: 850px) {
+  .internship-contributions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

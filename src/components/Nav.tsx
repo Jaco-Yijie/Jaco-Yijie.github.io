@@ -17,10 +17,10 @@ export function Nav() {
 
   const n = c.portfolio.navItems
   const items = [
+    { label: c.portfolio.experienceNav, href: '/#experience', hash: true },
     { label: n.work, href: '/#work', hash: true },
     { label: n.practice, href: '/#practice-studio', hash: true },
     { label: c.nav.learning, href: '/learning', hash: false },
-    { label: c.portfolio.experienceNav, href: '/#experience', hash: true },
     { label: n.about, href: '/#about', hash: true },
   ]
 

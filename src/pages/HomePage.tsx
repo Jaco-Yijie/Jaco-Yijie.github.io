@@ -19,8 +19,8 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <SelectedWork compact={compact} />
       <Experience />
+      <SelectedWork compact={compact} />
       <PracticeStudio />
       <FeaturedExperiment />
       <Closing />
