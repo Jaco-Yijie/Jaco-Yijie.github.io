@@ -9,9 +9,9 @@ export const currentProgress: Record<Lang, Record<string, Progress>> = {
       source: 'Arcana docs/phase1-report.md, phase2-report.md, phase3-1-report.md; progress review chat 查看项目当前进度',
     },
     'stock-news': {
-      title: '从新闻筛选，走向 Agent 与反馈闭环', status: '仓库已实现 · 效果持续评测',
-      points: ['在规则管线之外引入 Agent 决策，对同一批新闻候选进行基线对照，保留决策 Trace 与兜底边界。', '差异进入 Bad Case 审核；区分误收、漏收和合理差异，避免将模型差异直接当作错误。', '接入 Telegram「该留／不该留」反馈，支持反馈导出、离线评测与 Supabase 持久化。'],
-      source: 'https://github.com/Jaco-Yijie/stock_news/blob/main/README.md',
+      title: '日报更短了，漏掉了什么？', status: '离线对照与消融实验 · 8 个板块',
+      points: ['我固定了 8 个板块的 295 条候选新闻。规则基线全部保留，精确率为 69.2%，召回率为 100%。Agent 保留了 150 条，其中 143 条符合标注，精确率为 95.3%，召回率为 70.1%。', 'Agent 的 F1 为 0.808，略低于规则的 0.818。只保留 ReAct 执行器时，F1 为 0.810。完整流程提高了精确率，但没有提高综合得分。', '复查 61 条漏选时，我发现其中 11 条涉及重复报道。标注要求逐条保留，Agent 则合并了同一事件。下一步应统一去重标准，再做人工复核。当前标注由 AI 辅助完成，尚未人工复核。'],
+      source: 'https://github.com/Jaco-Yijie/stock_news/blob/main/eval_report.md',
     },
   },
   en: {
@@ -21,9 +21,9 @@ export const currentProgress: Record<Lang, Record<string, Progress>> = {
       source: 'Arcana docs/phase1-report.md, phase2-report.md, phase3-1-report.md; progress review chat 查看项目当前进度',
     },
     'stock-news': {
-      title: 'From filtering to an agent and feedback loop', status: 'Implemented in source · Evaluation ongoing',
-      points: ['An agent decision path complements rules, with shared candidate snapshots for baseline comparison, decision traces and fallback boundaries.', 'Differences enter a reviewed bad-case set: false positives, misses and reasonable differences are treated separately.', 'Telegram keep / reject feedback supports export, offline evaluation and Supabase persistence.'],
-      source: 'https://github.com/Jaco-Yijie/stock_news/blob/main/README.md',
+      title: 'What did the shorter briefing leave out?', status: 'Offline comparison and ablation · Eight sectors',
+      points: ['I froze 295 candidates across eight sectors. Rules kept all of them, with 69.2% precision and 100% recall. The agent kept 150, of which 143 matched the labels, giving 95.3% precision and 70.1% recall.', 'F1 was 0.808 for the full agent, 0.818 for rules and 0.810 for ReAct alone. Adding planning and review improved precision over ReAct alone without improving F1.', 'Eleven of the 61 misses involved duplicate coverage. The labels kept each report while the agent grouped stories by event. The AI-assisted labels still need human review under a consistent duplication policy.'],
+      source: 'https://github.com/Jaco-Yijie/stock_news/blob/main/eval_report.md',
     },
   },
 }

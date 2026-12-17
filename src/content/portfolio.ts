@@ -123,10 +123,10 @@ export const portfolioZh: PortfolioCopy = {
     },
     'stock-news': {
       title: 'A 股新闻监控',
-      summary: '面对同一批市场新闻，哪条值得留下？我把规则和 Agent 的判断并排比较，再用读者的「该留／不该留」反馈复查分歧。',
-      tags: ['自动化', 'Prompt', 'Regression'],
+      summary: '我把 38 个板块的新闻整理成日报，再用 295 条候选新闻对比两种筛选方式。Agent 过滤了 84 条无关消息，也漏掉了 61 条标为应保留的新闻。',
+      tags: ['Agent', '离线评测', '消融实验'],
       imageAlt: 'A 股板块新闻首页，市场概览中的导读、市场情绪与新闻列表',
-      result: { value: 'Agent + Eval', label: '基线对照 · Bad Case · 人工反馈' },
+      result: { value: '95.3%', label: 'Agent 精确率 · 召回率 70.1%（离线）' },
     },
     'seller-profit': {
       title: '拼多多利润试算',
@@ -222,10 +222,10 @@ export const portfolioEn: PortfolioCopy = {
     },
     'stock-news': {
       title: 'A-Share News Monitor',
-      summary: 'Which market stories deserve a place in the briefing? I compare the rules and the agent on the same stories, then review disagreements against reader feedback.',
-      tags: ['Automation', 'Prompt', 'Regression'],
+      summary: 'I built a daily briefing across 38 sectors. In a test on 295 candidates, the agent filtered out 84 irrelevant stories but missed 61 marked for inclusion.',
+      tags: ['Agent', 'Evaluation', 'Ablation'],
       imageAlt: 'A-share news homepage with the market briefing, sentiment and news feed',
-      result: { value: 'Agent + Eval', label: 'Baseline · Bad cases · Human feedback' },
+      result: { value: '95.3%', label: 'Agent precision · 70.1% recall offline' },
     },
     'seller-profit': {
       title: 'PDD Profit Calculator',

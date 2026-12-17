@@ -756,7 +756,7 @@ const stockNews: CaseStudy = {
   slug: 'stock-news',
   title: 'Stock News Intelligence',
   titleZh: 'A股板块新闻监控系统',
-  tagline: 'A rule engine decides. The model only reviews what the rules are unsure about.',
+  tagline: 'I compared rules and an agent on the same news to measure how much noise the agent removed and what readers missed.',
   meta: { role: 'Solo — product, PRD, build, deployment', timeline: '2026.05 – present', context: 'Python · Streamlit · GitHub Actions' },
   source: 'GitHub · Jaco-Yijie/stock_news · PRD V1.4',
   chapters: [

@@ -729,7 +729,7 @@ const stockNews: CaseStudy = {
   slug: 'stock-news',
   title: 'A股板块新闻监控系统',
   titleZh: 'Stock News Intelligence',
-  tagline: '规则引擎负责判断，模型只复核规则拿不准的那部分。',
+  tagline: '我用同一批新闻对比规则和 Agent，衡量日报少推了多少噪声，又漏掉了多少有用信息。',
   meta: { role: '独立完成 — 产品、PRD、开发、部署', timeline: '2026.05 – 至今', context: 'Python · Streamlit · GitHub Actions' },
   source: 'GitHub · Jaco-Yijie/stock_news · PRD V1.4',
   chapters: [

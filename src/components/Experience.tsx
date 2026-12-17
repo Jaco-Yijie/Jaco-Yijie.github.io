@@ -5,15 +5,15 @@ export function Experience() {
   const { lang } = useLang()
   const zh = lang === 'zh'
   const items = zh ? [
-    ['需求分析与原型', '体验 AI Agent 桌面产品后，我独立提出两项功能提案，并为提案完成需求分析、Figma 交互原型和技术可行性调研。'],
-    ['AI 桌宠', '我独立完成了 AI 桌宠的需求分析、开发和上线，并独立负责上线后的迭代更新。我用 Electron 独立子进程将会话状态与 8 类动画联动，解决了窗口焦点冲突和界面卡顿问题，完成了双平台适配。'],
-    ['会议纪要', '负责初版前端界面和交互开发。接口联调时，参与修复流式音频传输、断线续传、异常中断和前端状态不一致的问题，后续方案由带教完善。'],
-    ['测试与发布', '从需求分析参与到版本发布，累计完成 40 多次 Git 提交。迭代中使用 AI 辅助编程、代码审查、单元测试和回归验证，重点检查接口异常后的状态。'],
+    ['AI 桌宠独立交付', '独立负责 AI 桌宠从需求分析、开发到双平台上线的全过程，并持续迭代。通过 Electron 独立子进程将会话状态映射到 8 类动画，解决窗口焦点冲突和界面卡顿。'],
+    ['会议纪要与异常恢复', '负责会议纪要初版前端与交互开发。接口联调时，参与修复音频流传输和断线续传问题，处理录音异常中断后界面与实际状态不一致的情况。'],
+    ['产品提案与原型', '基于桌面 Agent 的使用体验，独立提出两项功能提案，分别完成需求分析、Figma 交互原型和技术可行性调研。'],
+    ['测试与发布', '累计提交 40 多次代码变更，参与代码审查、单元测试和发布前回归，重点验证接口异常后界面能否恢复到正确状态。'],
   ] : [
+    ['AI desktop pet', 'I owned the desktop pet from requirements through launch on two platforms and subsequent updates. I used a separate Electron process to map conversation states to eight animation types and resolved focus conflicts and UI lag.'],
+    ['Meeting notes and recovery', 'I built the initial frontend and interactions. During integration, I helped fix audio streaming and reconnection issues and brought the interface back in sync with recording state after interruptions.'],
     ['Requirements and prototyping', 'After exploring the desktop agent, I proposed two features and developed the requirements, Figma interaction prototypes and technical feasibility studies for both.'],
-    ['AI desktop pet', 'I independently defined the requirements, built and launched the AI desktop pet, and handled all post-launch updates. I used a separate Electron process to link conversation states to eight animation types, resolved window focus conflicts and UI lag, and adapted the pet for two platforms.'],
-    ['Meeting notes', 'I built the initial frontend and interactions. During integration I helped fix audio streaming, resumption after disconnects, interrupted sessions and inconsistent UI state. My mentor refined the subsequent implementation.'],
-    ['Testing and release', 'I contributed more than 40 Git commits across the work from requirements to release, using AI-assisted coding, code review, unit tests and regression checks, with particular attention to UI state after interface errors.'],
+    ['Testing and release', 'I made over 40 Git commits and contributed to code review, unit testing and release regression checks, focusing on UI recovery after API failures.'],
   ]
   return <section id="experience" className="studio-experience" aria-labelledby="experience-heading"><div className="shell compact-section">
     <header className="section-heading"><Eyebrow>{zh ? '企业实践' : 'Industry experience'}</Eyebrow><h2 id="experience-heading" className="editorial-title">{zh ? 'Agent 桌面产品研发实习' : 'Desktop AI agent development internship'}</h2></header>

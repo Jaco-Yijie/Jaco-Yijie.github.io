@@ -19,8 +19,8 @@ export const caseSummaries: Record<Lang, Record<string, CaseSummary>> = {
     },
     'stock-news': {
       problem: '每天人工筛选大量财经新闻、并判断其关联板块，效率很低。',
-      decision: '确定性判断优先使用规则；模糊新闻再交给 LLM 二次复核；真实 bad case 持续沉淀为 Regression Test。',
-      result: { value: '38 · 70+', text: '38 个板块自动分类，70+ 条自动化回归断言。' },
+      decision: '固定同一批候选新闻，比较规则与 Agent 的筛选结果，再分别移除规划和复核环节，检查各自的贡献。',
+      result: { value: '295', text: '条离线样本，覆盖 8 个板块。Agent 精确率 95.3%，召回率 70.1%。' },
     },
     arcana: {
       problem: '让 AI 直接“抽牌”，会把确定的牌面事实与概率性的解读混在一起。',
@@ -36,8 +36,8 @@ export const caseSummaries: Record<Lang, Record<string, CaseSummary>> = {
     },
     'stock-news': {
       problem: 'Manually screening a daily flood of financial news and mapping it to sectors was slow.',
-      decision: 'Rules handle clear-cut judgements first; ambiguous news goes to an LLM for a second review; real bad cases become regression tests.',
-      result: { value: '38 · 70+', text: '38 sectors classified automatically, 70+ automated regression assertions.' },
+      decision: 'I compared rules and the agent on a fixed set, then removed planning and review separately to measure their contributions.',
+      result: { value: '295', text: 'offline samples across eight sectors. Agent precision was 95.3% and recall was 70.1%.' },
     },
     arcana: {
       problem: 'Letting AI “draw” the cards mixes fixed card facts with probabilistic interpretation.',

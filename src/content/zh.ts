@@ -195,11 +195,11 @@ export const zh: Bundle = {
     'stock-news': {
       title: 'A股板块新闻监控系统',
       subtitleAlt: 'Stock News Intelligence',
-      subtitle: '规则引擎负责判断，LLM 只复核规则拿不准的部分。',
+      subtitle: '我用同一批新闻对比规则和 Agent，衡量日报少推了多少噪声，又漏掉了多少有用信息。',
       problem:
         '板块新闻分散在多个来源、重复率高，而且很难判断一条新闻究竟影响哪些板块 —— 还得自己一个个去刷。',
       outcome:
-        '关键词规则以低成本、可解释的方式完成分类，只有低置信度的新闻才交给 LLM。Prompt 与规则版本都参与缓存判断。',
+        '在 8 个板块的 295 条离线样本上，Agent 精确率为 95.3%，召回率为 70.1%。',
       highlightLabel: '已在运行',
       highlight: '每 30 分钟抓取一次，每日早报推送，70 个测试在 CI 中运行。',
       tags: ['AI 产品', 'Prompt Engineering', '自动化'],

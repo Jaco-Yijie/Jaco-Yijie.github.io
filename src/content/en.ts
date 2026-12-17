@@ -188,11 +188,11 @@ export const en: Bundle = {
     'stock-news': {
       title: 'Stock News Intelligence',
       subtitleAlt: 'A股板块新闻监控系统',
-      subtitle: 'A rule engine decides; the LLM only reviews what the rules are unsure about.',
+      subtitle: 'I compared rules and an agent on the same news to measure how much noise the agent removed and what readers missed.',
       problem:
         'Sector news is scattered, heavily duplicated, and hard to connect to the sectors it actually moves — and it all has to be pulled manually.',
       outcome:
-        'Keyword rules classify cheaply and explainably; the model is invoked only on low-confidence matches. Prompt and rule versions are part of the cache key.',
+        'Across 295 offline samples from eight sectors, the agent achieved 95.3% precision and 70.1% recall.',
       highlightLabel: 'Running now',
       highlight: 'Collection every 30 minutes, a daily brief, and 70 tests running in CI.',
       tags: ['AI Product', 'Prompt Engineering', 'Automation'],
