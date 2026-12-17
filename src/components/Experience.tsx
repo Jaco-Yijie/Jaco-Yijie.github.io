@@ -5,19 +5,21 @@ export function Experience() {
   const { lang } = useLang()
   const zh = lang === 'zh'
   const items = zh ? [
-    ['会议纪要开发', '负责会议纪要初版前端界面和交互开发。联调时参与修复音频流传输和断线续传问题，让录音意外中断后的界面状态与实际录音状态保持一致。'],
-    ['AI 桌宠独立交付', '独立完成需求分析、开发、双平台上线和后续迭代。用 Electron 独立子进程将会话状态映射到 8 类动画，解决窗口焦点冲突和界面卡顿。'],
-    ['产品提案与原型', '体验桌面 Agent 后，独立提出两项功能提案，分别完成需求分析、Figma 交互原型和技术可行性调研。'],
-    ['测试与发布', '累计提交 40 多次代码变更，参与代码审查、单元测试和发布前回归，重点验证接口异常后界面能否恢复到正确状态。'],
+    ['会议纪要与录音恢复', '负责会议纪要初版界面与交互。联调时发现，停止录音时如果最后一段音频不足 500 毫秒，整场会议都可能转写失败。我参与修复了发送逻辑，只在传输时给尾帧补静音，保留原始录音和真实时长，并在断线重连后同步录音状态。'],
+    ['AI 桌宠独立交付', '从需求分析到 Windows 和 macOS 上线，独立开发云朵桌宠，用 8 类动画呈现 Agent 会话状态。为让用户在全屏应用里也能唤起助手，我把桌宠拆到独立的 Electron 进程，通过 IPC 唤回主窗口，保留主应用的 Dock 图标。'],
+    ['共创群入口与下载页', '打通管理后台、服务端和桌面端的二维码配置流程，运营人员可以在后台更换入群码，无需客户端发版。独立用 React 重构下载页，识别 Windows 和 macOS，并在浏览器支持时区分 Apple 芯片与 Intel 机型，帮助用户选对安装包。'],
+    ['从产品提案到 Agent 工具', '针对切换应用打断工作、待办容易遗漏两个场景，提出全局快捷提问窗口和待办提醒方案，制作 Figma 原型并评估技术可行性。独立开发待办插件原型，接入 Agent 工具调用，让用户在对话中创建提醒。'],
+    ['测试与发布', '累计提交 40 多次代码变更，参与代码审查、单元测试和发布前回归。重点检查录音中退出、网络中断和接口异常时，界面能否正确反映任务状态。'],
   ] : [
-    ['Meeting notes development', 'I built the first version of the meeting notes interface and its interactions. During integration, I helped fix audio streaming and reconnection issues and kept the UI in sync with the recorder after interruptions.'],
-    ['AI desktop pet', 'I owned the desktop pet from requirements through launch on two platforms and subsequent updates. I used a separate Electron process to map conversation states to eight animation types and resolved focus conflicts and UI lag.'],
-    ['Requirements and prototyping', 'After exploring the desktop agent, I proposed two features and developed the requirements, Figma interaction prototypes and technical feasibility studies for both.'],
-    ['Testing and release', 'I made over 40 Git commits and contributed to code review, unit testing and release regression checks, focusing on UI recovery after API failures.'],
+    ['Meeting notes and recording recovery', 'I built the first meeting notes interface. During integration, we found that a final audio chunk shorter than 500 ms could cause the entire transcript to fail. I helped pad that chunk with silence only in transit, preserving the original recording and duration, and synced the UI with the recorder after reconnects.'],
+    ['AI desktop pet', 'I independently built and shipped a cloud-shaped companion for Windows and macOS. Eight animations show what the agent is doing. To keep it accessible over full-screen Mac apps without losing the main Dock icon, I ran it in a separate Electron process and used IPC to bring the main window into focus.'],
+    ['Community access and downloads', 'I connected the admin console, server and desktop app so staff could replace the group QR code without a client release. I also rebuilt the download page in React. It detects Windows and macOS and distinguishes Apple silicon from Intel Macs where the browser allows it.'],
+    ['From prototypes to agent tools', 'I designed a global shortcut for quick questions and a reminder panel, built Figma prototypes and assessed feasibility. I then built a reminder plugin prototype and connected it to agent tool calls so users could create reminders in chat.'],
+    ['Testing and release', 'I made over 40 commits and contributed to code reviews, unit tests and pre-release regression tests. I checked how the interface handled quitting during a recording, dropped connections and API failures.'],
   ]
   const projects = zh
-    ? ['共创群', '下载页重构', '会议纪要开发', 'AI 桌宠']
-    : ['Co-creation group', 'Download page redesign', 'Meeting notes development', 'AI desktop pet']
+    ? ['会议纪要', 'AI 桌宠', '共创群', '下载页重构', '待办插件原型']
+    : ['Meeting notes', 'AI desktop pet', 'Community access', 'Download page', 'Reminder prototype']
 
   return (
     <section id="experience" className="studio-experience" aria-labelledby="experience-heading">
