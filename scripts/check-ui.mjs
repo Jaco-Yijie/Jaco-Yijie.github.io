@@ -37,7 +37,7 @@ try {
           await page.evaluate(() => scrollTo(0, 0))
         } else {
           if (route === '/work/arcana') {
-            const demo = page.locator('main a[href="https://arcana-e190.onrender.com"]').first()
+            const demo = page.locator('main a[href="https://arcana-krbe2t83tlxetgmhgkqe9w.streamlit.app/"]').first()
             assert.ok((await demo.boundingBox()).y < 650, 'Demo must be visible early')
           }
           const target = route.endsWith('/prd') ? 'prd-feature-5-8' : 'ch-02'

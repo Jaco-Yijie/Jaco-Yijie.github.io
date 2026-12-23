@@ -432,7 +432,7 @@ Portfolio 修改基线为 `3739da6`，包含远端 HEAD `2f73f00` 之后已有�
 - “MVP 已成型”改为“开发中 / In Development”；Quick Read 为“当前产品状态”。
 - 不再把 localStorage 描述成产品唯一持久化：游客本地日记与本地开发中的 PostgreSQL 账号持久化并存。
 - 不公开合成测试用户数、DAU/MAU、留存或 SQL 性能为真实运营成绩。
-- Live Demo 的历史来源为 docs/v2/32-e2-real-deployment.md；本轮先见 Render 唤醒页，随后浏览器成功打开 Arcana 品牌页与“开始一次解读”按钮。保留真实地址 `https://arcana-e190.onrender.com`；未验证付费模型请求，也不将本地新增功能视为线上功能。
+- Arcana 的公开体验入口由作品集作者指定为 Streamlit，和当前简历一致。历史 Render 部署记录仅供参考。
 
 ---
 
@@ -617,7 +617,7 @@ export const links = {
   demos: {
     sellerProfit: 'https://udify.app/chat/NTlMX91jzOFzzQpo',
     stockNews:    'https://stocknews-c8bdpgjep9n7zrxkscggbh.streamlit.app/',
-    arcana:       'https://arcana-e190.onrender.com', // 2026-09-17 入口已验证
+    arcana:       'https://arcana-krbe2t83tlxetgmhgkqe9w.streamlit.app/',
   },
 
   prds: {

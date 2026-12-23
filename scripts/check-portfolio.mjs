@@ -96,7 +96,7 @@ try {
       await access(`dist${route}/index.html`)
       await page.goto(`${base}${route}?lang=${lang}`)
       const originalLinks = {
-        '/work/arcana': ['https://arcana-e190.onrender.com', 'https://github.com/Jaco-Yijie/arcana'],
+        '/work/arcana': ['https://arcana-krbe2t83tlxetgmhgkqe9w.streamlit.app/', 'https://github.com/Jaco-Yijie/arcana'],
         '/work/stock-news': ['https://stocknews-c8bdpgjep9n7zrxkscggbh.streamlit.app/', 'https://github.com/Jaco-Yijie/stock_news'],
         '/work/seller-profit': ['https://udify.app/chat/NTlMX91jzOFzzQpo'],
       }

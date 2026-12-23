@@ -33,6 +33,17 @@ test('Arcana leads the selected work and in development with usable case study a
   assert.equal(project.ctas.find((cta) => cta.kind === 'github').href, 'https://github.com/Jaco-Yijie/arcana')
 })
 
+test('each project opens its own demo from the shared project list', () => {
+  const demos = projects.flatMap(({ slug, ctas }) =>
+    ctas.filter(({ kind }) => kind === 'liveDemo' || kind === 'tryDemo')
+      .map(({ href }) => [slug, href]))
+  assert.deepEqual(demos, [
+    ['arcana', 'https://arcana-krbe2t83tlxetgmhgkqe9w.streamlit.app/'],
+    ['stock-news', 'https://stocknews-c8bdpgjep9n7zrxkscggbh.streamlit.app/'],
+    ['seller-profit', 'https://udify.app/chat/NTlMX91jzOFzzQpo'],
+  ])
+})
+
 test('both languages retain ten matching chapters, six quick-read items and identical numeric evidence', () => {
   const zh = arcana(caseStudiesZh), en = arcana(caseStudiesEn)
   assert.equal(zh.chapters.length, 10)

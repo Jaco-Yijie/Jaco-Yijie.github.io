@@ -31,9 +31,9 @@ Route: `/work/stock-news/prd?lang=zh` or `?lang=en`. Both use the exact same Chi
 
 ## Arcana evidence
 
-Public app: https://arcana-e190.onrender.com
+The portfolio and résumé use the owner-confirmed [Streamlit app](https://arcana-krbe2t83tlxetgmhgkqe9w.streamlit.app/).
 
-Source: `arcana/docs/v2/32-e2-real-deployment.md`, section 6, “Public App URL”; also referenced by `docs/v2/33-e21-asset-domain-and-csp.md`. R2 roots are artwork origins, not demo URLs. Deployment examples and the HF Docker metadata do not override the documented Render app address.
+The following checks refer to the historical Render deployment documented in `arcana/docs/v2/32-e2-real-deployment.md`.
 
 Verified on 2026-09-08: homepage HTTP 200; `/health` HTTP 200 with `status=ok`, `provider=deepseek`, `readingProviderConfigured=true`. This check does not claim that a paid model reading was executed during this audit.
 

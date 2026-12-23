@@ -31,7 +31,6 @@ test('V2.0 remains planned and is never promoted to a shipped version', () => {
   assert.equal(rows[5][3], '规划中')
 })
 
-test('the complete PRD is internal and Arcana uses the documented public app', () => {
+test('the complete PRD is internal', () => {
   assert.equal(links.prds.stockNews, '/work/stock-news/prd')
-  assert.equal(links.demos.arcana, 'https://arcana-e190.onrender.com')
 })
